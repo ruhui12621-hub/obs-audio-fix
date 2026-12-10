@@ -41,17 +41,17 @@ MonitoringDeviceName=头戴式耳机 (EarPods)
 
 ```
 枚举 HKLM\...\MMDevices\Audio\Render 下的真实播放设备
-        \u2193
+        ↓
 读取每个 OBS profile 的 MonitoringDeviceId
-        \u2193
+        ↓
 该 GUID 不存在，或对应设备非活动（DeviceState != 1）？
-        \u2193 是
+        ↓ 是
 按「设备名」在当前活动设备里重新匹配（兼容 "EarPods" / "头戴式耳机 (EarPods)" 等命名差异）
-        \u2193
+        ↓
 备份 basic.ini → 写入新 GUID
-        \u2193
+        ↓
 优雅关闭 OBS（若在运行）→ 重新拉起 → 读日志确认不再报错
-        \u2193
+        ↓
 把 OBS 在 Windows 里的应用音量设为 100% 并解除静音（pycaw / Core Audio）
 ```
 
@@ -59,7 +59,7 @@ MonitoringDeviceName=头戴式耳机 (EarPods)
 
 ## 使用
 
-下载 `OBS声音修复.exe` 双击即可。处理过程中会显示进度，结束后 8 秒自动关窗。
+从 [Releases](https://github.com/ruhui12621-hub/obs-audio-fix/releases) 下载 `OBS声音修复.exe`，双击即可。处理过程中会显示进度，结束后 8 秒自动关窗。
 
 **安全阀**：检测到 OBS 正在录制或推流时，程序会直接取消退出，不会碰任何文件。
 
@@ -73,19 +73,19 @@ MonitoringDeviceName=头戴式耳机 (EarPods)
 build.bat
 ```
 
-脚本会自动创建 `.venv`、安装 `pycaw` 与 `pyinstaller`，产出 `dist\OBS声音修复.exe` 并覆盖桌面副本。
+脚本会自动创建 `.venv`、安装依赖，产出 `dist\OBS声音修复.exe` 并覆盖桌面副本。
 
 手动命令等价于：
 
 ```bat
 py -3.12 -m venv .venv
-.venv\Scripts\python.exe -m pip install pycaw pyinstaller
+.venv\Scripts\python.exe -m pip install -r requirements.txt pyinstaller
 .venv\Scripts\pyinstaller.exe --noconfirm --onefile --windowed --name "OBS声音修复" ^
   --hidden-import pycaw.pycaw --hidden-import comtypes --collect-submodules pycaw ^
   obs_audio_fix.py
 ```
 
-推送到 `main` 分支时，GitHub Actions 也会在 Windows runner 上构建同名产物（见 `.github/workflows/build.yml`）。
+推送到 `main` 分支时，GitHub Actions 也会在 Windows runner 上构建同名产物，并自动上传到 Releases（见 `.github/workflows/build.yml`）。
 
 ## 零依赖备用方案
 
@@ -100,6 +100,7 @@ py -3.12 -m venv .venv
 | `obs_audio_fix.py` | 主程序源码（Tkinter 界面 + 修复逻辑） |
 | `OBS声音修复.spec` | PyInstaller 打包配置 |
 | `build.bat` | 一键重建 exe |
+| `requirements.txt` | Python 依赖（pycaw / comtypes / psutil） |
 | `fix_obs_audio.ps1` | 零依赖 PowerShell 版逻辑 |
 | `一键修复OBS声音.bat` | PowerShell 版入口（双击这个） |
 
