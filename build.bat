@@ -5,7 +5,7 @@ if not exist ".venv\Scripts\pyinstaller.exe" (
   echo 正在创建虚拟环境...
   py -3.12 -m venv .venv || goto :err
   .venv\Scripts\python.exe -m pip install --upgrade pip
-  .venv\Scripts\python.exe -m pip install pycaw pyinstaller || goto :err
+  .venv\Scripts\python.exe -m pip install -r requirements.txt pyinstaller || goto :err
 )
 .venv\Scripts\pyinstaller.exe --noconfirm --onefile --windowed --name "OBS声音修复" ^
   --hidden-import pycaw.pycaw --hidden-import comtypes --collect-submodules pycaw ^
