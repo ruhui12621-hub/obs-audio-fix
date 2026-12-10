@@ -49,9 +49,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="v1.0.0"
+          NOTES="Windows 单文件版：下载 OBS-Audio-Fix.exe，双击运行，无需安装 Python。"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" \
-              --title "OBS 声音修复 v1.0.0" \
-              --notes "Windows 单文件版。下载 OBS-Audio-Fix.exe，双击运行，无需安装 Python。"
+            gh release create "$TAG" --title "OBS 声音修复 v1.0.0" --notes "$NOTES"
+          else
+            gh release edit "$TAG" --notes "$NOTES" || true
           fi
+          # 清理早期构建因中文名被截断而留下的错误资产
+          for OLD in "OBS.exe" "OBS声音修复.exe"; do
+            gh release delete-asset "$TAG" "$OLD" -y >/dev/null 2>&1 || true
+          done
           gh release upload "$TAG" "dist/OBS-Audio-Fix.exe" --clobber
