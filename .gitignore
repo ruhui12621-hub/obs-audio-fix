@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# PyInstaller
+build/
+dist/
+*.spec.bak
+
+# 运行日志与临时备份
+*.log
+basic.ini.bak-*
+
+# 编辑器
+.vscode/
+.idea/
