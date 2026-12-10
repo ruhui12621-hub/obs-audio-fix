@@ -27,13 +27,19 @@ jobs:
 
       - name: Build single-file exe
         run: |
-          pyinstaller --noconfirm --onefile --windowed --name "OBS声音修复" --hidden-import pycaw.pycaw --hidden-import comtypes --collect-submodules pycaw obs_audio_fix.py
+          pyinstaller --noconfirm --onefile --windowed --name "OBS-Audio-Fix" --hidden-import pycaw.pycaw --hidden-import comtypes --collect-submodules pycaw obs_audio_fix.py
+
+      - name: Verify build output
+        shell: pwsh
+        run: |
+          Get-ChildItem dist | Format-Table Name, Length
+          if (-not (Test-Path "dist/OBS-Audio-Fix.exe")) { throw "build output missing" }
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: OBS-Audio-Fix-Windows
-          path: dist/*.exe
+          path: dist/OBS-Audio-Fix.exe
           if-no-files-found: error
 
       - name: Publish release asset
@@ -46,6 +52,6 @@ jobs:
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" \
               --title "OBS 声音修复 v1.0.0" \
-              --notes "Windows 单文件版。下载 OBS声音修复.exe，双击运行，无需安装 Python。"
+              --notes "Windows 单文件版。下载 OBS-Audio-Fix.exe，双击运行，无需安装 Python。"
           fi
-          gh release upload "$TAG" "dist/OBS声音修复.exe" --clobber
+          gh release upload "$TAG" "dist/OBS-Audio-Fix.exe" --clobber

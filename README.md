@@ -59,7 +59,7 @@ MonitoringDeviceName=头戴式耳机 (EarPods)
 
 ## 使用
 
-从 [Releases](https://github.com/ruhui12621-hub/obs-audio-fix/releases) 下载 `OBS声音修复.exe`，双击即可。处理过程中会显示进度，结束后 8 秒自动关窗。
+从 [Releases](https://github.com/ruhui12621-hub/obs-audio-fix/releases) 下载 `OBS-Audio-Fix.exe`，双击即可（可自行重命名为「OBS声音修复.exe」）。处理过程中会显示进度，结束后 8 秒自动关窗。
 
 **安全阀**：检测到 OBS 正在录制或推流时，程序会直接取消退出，不会碰任何文件。
 
@@ -85,7 +85,7 @@ py -3.12 -m venv .venv
   obs_audio_fix.py
 ```
 
-推送到 `main` 分支时，GitHub Actions 也会在 Windows runner 上构建同名产物，并自动上传到 Releases（见 `.github/workflows/build.yml`）。
+推送到 `main` 分支时，GitHub Actions 也会在 Windows runner 上构建（产物名为 `OBS-Audio-Fix.exe`），并自动上传到 Releases（见 `.github/workflows/build.yml`）。
 
 ## 零依赖备用方案
 
