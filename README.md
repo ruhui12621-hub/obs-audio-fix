@@ -1,5 +1,17 @@
 # OBS 声音修复 / OBS Audio Fix
 
+<p align="center">
+  <a href="https://github.com/ruhui12621-hub/obs-audio-fix/releases/latest/download/OBS-Audio-Fix.exe">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20%E4%B8%8B%E8%BD%BD%20OBS--Audio--Fix.exe-2ea043?style=for-the-badge&logo=windows&logoColor=white" alt="下载 OBS-Audio-Fix.exe">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ruhui12621-hub/obs-audio-fix/releases"><img src="https://img.shields.io/github/v/release/ruhui12621-hub/obs-audio-fix?style=flat-square&label=release" alt="release"></a>
+  <img src="https://img.shields.io/badge/Windows%2010%20%2F%2011-64--bit-0078d4?style=flat-square&logo=windows" alt="windows">
+  <img src="https://img.shields.io/badge/%E6%97%A0%E9%9C%80%20Python-%E5%8D%95%E6%96%87%E4%BB%B6-green?style=flat-square" alt="no python">
+</p>
+
 一个针对 Windows 上 **OBS Studio 音量滑块变灰、拖不动、且完全不出声** 问题的一键修复工具。
 
 双击运行，无需任何输入。它会自动定位问题、修好配置、重启 OBS，并把被卡在 1% 的应用音量设回 100%。
@@ -59,7 +71,7 @@ MonitoringDeviceName=头戴式耳机 (EarPods)
 
 ## 使用
 
-从 [Releases](https://github.com/ruhui12621-hub/obs-audio-fix/releases) 下载 `OBS-Audio-Fix.exe`，双击即可（可自行重命名为「OBS声音修复.exe」）。处理过程中会显示进度，结束后 8 秒自动关窗。
+点击页面顶部的下载按钮，或从 [Releases](https://github.com/ruhui12621-hub/obs-audio-fix/releases) 下载 `OBS-Audio-Fix.exe`，双击即可（可自行重命名为「OBS声音修复.exe」）。处理过程中会显示进度，结束后 8 秒自动关窗。
 
 **安全阀**：检测到 OBS 正在录制或推流时，程序会直接取消退出，不会碰任何文件。
 
@@ -73,7 +85,7 @@ MonitoringDeviceName=头戴式耳机 (EarPods)
 build.bat
 ```
 
-脚本会自动创建 `.venv`、安装依赖，产出 `dist\OBS声音修复.exe` 并覆盖桌面副本。
+脚本会自动创建 `.venv`、安装 `requirements.txt` 里的依赖，产出 `dist\OBS声音修复.exe` 并覆盖桌面副本。
 
 手动命令等价于：
 
@@ -85,7 +97,7 @@ py -3.12 -m venv .venv
   obs_audio_fix.py
 ```
 
-推送到 `main` 分支时，GitHub Actions 也会在 Windows runner 上构建（产物名为 `OBS-Audio-Fix.exe`），并自动上传到 Releases（见 `.github/workflows/build.yml`）。
+推送到 `main` 分支时，GitHub Actions 会在 Windows runner 上构建（产物为 `OBS-Audio-Fix.exe`），并自动上传到 Releases（见 `.github/workflows/build.yml`）。
 
 ## 零依赖备用方案
 
